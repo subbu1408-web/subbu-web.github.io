@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Subramanyam Pamisetty — Interactive Portfolio</title>
+  <meta name="description" content="Interactive one-page portfolio for Subramanyam Pamisetty — Automation Test Engineer." />
+  <!-- GSAP + ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#6ee7b7; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px; --radius:14px;
+      --ff: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{margin:0;font-family:var(--ff);background:linear-gradient(180deg,#071020 0%, #0f1724 100%);color:#e6eef6;line-height:1.45}
+    .wrap{max-width:var(--maxw);margin:40px auto;padding:28px}
+
+    /* Header / Hero */
+    header.hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-bottom:36px}
+    .intro{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+    .intro h1{margin:0;font-size:32px;letter-spacing:-0.5px}
+    .intro h2{margin:6px 0 12px;color:var(--accent);font-weight:600;font-size:15px}
+    .bio{color:var(--muted);font-size:15px}
+    .cta{margin-top:18px;display:flex;gap:10px}
+    .btn{padding:10px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);cursor:pointer;color:var(--accent);backdrop-filter: blur(6px)}
+    .btn.secondary{color:var(--muted)}
+
+    /* Card (right) */
+    .card-profile{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px;display:flex;flex-direction:column;gap:12px}
+    .avatar{height:92px;width:92px;border-radius:14px;background:linear-gradient(135deg,#0ea5a5,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color: #06121a}
+    .contact{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+
+    /* Sections */
+    section{margin-bottom:44px}
+    .section-title{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .section-title h3{margin:0;font-size:18px}
+    .section-title p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Timeline */
+    .timeline{position:relative;padding-left:36px}
+    .timeline:before{content:'';position:absolute;left:12px;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent), rgba(110,231,183,0.18));border-radius:3px}
+    .event{position:relative;padding:18px 20px;margin-bottom:18px;background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.5)}
+    .event:before{content:'';position:absolute;left:-28px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 2px 8px rgba(110,231,183,0.12)}
+    .event h4{margin:0 0 6px;font-size:15px}
+    .event .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+    .event p{margin:0;color:#cfe8ea}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .skill{padding:14px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);text-align:center}
+    .skill h5{margin:0 0 6px}
+    .bar{height:8px;border-radius:6px;background:rgba(255,255,255,0.04);overflow:hidden}
+    .bar > i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent), #60a5fa);width:50%}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .proj{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:transform .28s ease, box-shadow .28s ease}
+    .proj:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(2,6,23,0.6)}
+    .proj h4{margin:0 0 6px}
+    .proj p{margin:0;color:var(--muted);font-size:14px}
+    .tags{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{padding:6px 8px;border-radius:999px;font-size:12px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* Contact */
+    .contact-card{display:flex;gap:14px;align-items:center;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .contact-card a{color:var(--accent);text-decoration:none}
+
+    /* Footer */
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      header.hero{grid-template-columns:1fr;}
+      .projects{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .skills-grid{grid-template-columns:1fr}
+      .intro h1{font-size:24px}
+      .card-profile{flex-direction:row;align-items:center}
+    }
+
+    /* small micro-interactions */
+    .hover-highlight{position:relative;overflow:hidden}
+    .hover-highlight::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));opacity:0;transition:opacity .35s}
+    .hover-highlight:hover::after{opacity:1}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="intro" id="heroIntro">
+        <h1>Subramanyam Pamisetty</h1>
+        <h2>Automation Test Engineer — TCS · 3 years</h2>
+        <p class="bio">Results-driven Automation Testing Engineer with experience designing, developing, and executing test cases to ensure software quality and reliability. Proficient in Selenium (Java), TestNG, Cucumber, CI/CD, and test frameworks like POM.</p>
+        <div class="cta">
+          <button class="btn" id="downloadBtn">Download Resume</button>
+          <button class="btn secondary" id="contactBtn">Contact Me</button>
+        </div>
+      </div>
+
+      <aside class="card-profile" id="profileCard">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="avatar">SP</div>
+          <div>
+            <div style="font-weight:600">Automation Test Engineer</div>
+            <div style="color:var(--muted);font-size:13px">Bangalore, Karnataka</div>
+          </div>
+        </div>
+        <div class="contact" style="margin-top:8px">
+          <div>Email: <a href="mailto:subramanayampamisetty@gmail.com" style="color:var(--accent);text-decoration:none">subramanayampamisetty@gmail.com</a></div>
+          <div>LinkedIn: <a href="https://linkedin.com/in/subramanyam-pamisetty-066025379" target="_blank" style="color:var(--accent);text-decoration:none">linkedin.com/in/subramanyam-pamisetty</a></div>
+          <div>Phone: +91 7036268867</div>
+        </div>
+      </aside>
+    </header>
+
+    <main>
+      <!-- Timeline / Experience -->
+      <section id="experience">
+        <div class="section-title"><h3>Career Timeline</h3><p>From early contributions to current role — highlights and impact.</p></div>
+        <div class="timeline">
+          <div class="event hover-highlight">
+            <h4>Tata Consultancy Services — Automation Test Engineer</h4>
+            <div class="meta">Nov 2023 – Present · Client: NEST</div>
+            <p>Designed and implemented automation test scripts using Selenium WebDriver and Java, reducing manual effort by ~40%. Built and maintained POM + Cucumber BDD frameworks, integrated pipelines with Jenkins and Bitbucket.</p>
+          </div>
+
+          <div class="event hover-highlight">
+            <h4>Lloyds Banking Group — Test Engineer</h4>
+            <div class="meta">Dec 2022 – Nov 2023 · Client: LBG</div>
+            <p>Performed functional, regression and system testing for web applications. Wrote automation scripts, updated regression suites and reported defects using JIRA.</p>
+          </div>
+
+          <div class="event hover-highlight">
+            <h4>Early Roles & Education</h4>
+            <div class="meta">MCA — Acharya Nagarjuna University (2019–2022)</div>
+            <p>Master of Computer Applications — 82%. Certifications include Associate Cloud Engineer and Microsoft Azure Fundamentals.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills">
+        <div class="section-title"><h3>Skills & Tools</h3><p>Core competencies and where I like to tinker.</p></div>
+        <div class="skills-grid">
+          <div class="skill hover-highlight">
+            <h5>Test Automation</h5>
+            <div class="bar" aria-hidden><i style="width:88%"></i></div>
+            <div style="font-size:13px;color:var(--muted);margin-top:8px">Selenium WebDriver · TestNG · Cucumber</div>
+          </div>
+          <div class="skill hover-highlight">
+            <h5>Programming</h5>
+            <div class="bar"><i style="width:70%"></i></div>
+            <div style="font-size:13px;color:var(--muted);margin-top:8px">Java · OOPs · Page Object Model</div>
+          </div>
+          <div class="skill hover-highlight">
+            <h5>CI/CD & Tools</h5>
+            <div class="bar"><i style="width:76%"></i></div>
+            <div style="font-size:13px;color:var(--muted);margin-top:8px">Git · Bitbucket · Jenkins · JIRA</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <div class="section-title"><h3>Projects & Impact</h3><p>A selection of work that shows how I deliver value.</p></div>
+        <div class="projects">
+          <article class="proj" data-proj="nset">
+            <h4>Automation Framework for NEST</h4>
+            <p>Built reusable methods and test scripts to increase automation coverage and reduce manual regression time. Integrated tests with Jenkins for continuous testing.</p>
+            <div class="tags"><span class="tag">Selenium</span><span class="tag">Java</span><span class="tag">Jenkins</span></div>
+          </article>
+
+          <article class="proj" data-proj="lbg">
+            <h4>Regression Suite — Lloyds Banking Group</h4>
+            <p>Updated and maintained regression suites across sprints, wrote automation scripts to ensure stability during releases and coordinated defect resolution with stakeholders.</p>
+            <div class="tags"><span class="tag">TestNG</span><span class="tag">Cucumber</span><span class="tag">JIRA</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="section-title"><h3>Contact</h3><p>Let's connect — open to collaborations, roles or quick chats.</p></div>
+        <div class="contact-card">
+          <div style="flex:1">
+            <div style="font-weight:700">Email</div>
+            <a href="mailto:subramanayampamisetty@gmail.com">subramanayampamisetty@gmail.com</a>
+            <div style="margin-top:8px;color:var(--muted)">Phone: +91 7036268867</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700">Location</div>
+            <div style="color:var(--muted)">Bangalore, Karnataka</div>
+            <div style="margin-top:10px"><a href="#" id="contactAction" class="btn">Say Hello</a></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Built with care • Interactive portfolio generated from resume.
+    </footer>
+  </div>
+
+  <script>
+    // --- Populate and small interactivity ---
+    document.getElementById('downloadBtn').addEventListener('click', function(){
+      // try to download if available on same server, otherwise open mailto as fallback
+      const url = './Subramanyam_Pamisetty_Automation_Engineer.pdf';
+      const a = document.createElement('a'); a.href = url; a.download = 'Subramanyam_Pamisetty_Resume.pdf'; document.body.appendChild(a); a.click(); a.remove();
+      // fallback: if file missing, open email
+      setTimeout(()=>{
+        window.location.href = 'mailto:subramanayampamisetty@gmail.com?subject=Resume%20Request';
+      },800);
+    });
+
+    document.getElementById('contactBtn').addEventListener('click', function(){
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    });
+
+    // GSAP animations
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('#heroIntro', {y:40,opacity:0,duration:0.9,delay:0.1,ease:'power3.out'});
+    gsap.from('#profileCard',{y:40,opacity:0,duration:0.9,delay:0.2,ease:'power3.out'});
+
+    // stagger reveal for timeline events
+    gsap.utils.toArray('.timeline .event').forEach((el,i)=>{
+      gsap.from(el,{y:30,opacity:0,duration:0.7,delay:0.05*i,scrollTrigger:{trigger:el,start:'top 85%'}});
+    });
+
+    // skills micro interaction: pulse on hover
+    document.querySelectorAll('.skill').forEach(el=>{
+      el.addEventListener('mouseenter', ()=> gsap.to(el,{scale:1.02,duration:0.28}))
+      el.addEventListener('mouseleave', ()=> gsap.to(el,{scale:1,duration:0.28}))
+    });
+
+    // projects parallax tilt
+    document.querySelectorAll('.proj').forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(card,{rotationY: x*6, rotationX: -y*6, transformPerspective:600, ease:'power3.out', duration:0.4});
+      });
+      card.addEventListener('mouseleave', ()=> gsap.to(card,{rotationY:0,rotationX:0,duration:0.6,ease:'elastic.out(1,0.6)'}));
+    });
+
+    // small animated accent along the left timeline
+    gsap.to('.timeline:before', {opacity:1, duration:3, repeat:-1, yoyo:true, ease:'sine.inOut'});
+
+    // reveal section titles
+    gsap.utils.toArray('.section-title').forEach(title=>{
+      gsap.from(title,{y:20,opacity:0,duration:0.65,scrollTrigger:{trigger:title,start:'top 90%'}});
+    });
+
+    // contact action
+    document.getElementById('contactAction').addEventListener('click', (e)=>{
+      e.preventDefault(); window.location.href='mailto:subramanayampamisetty@gmail.com?subject=Hello%20Subramanyam';
+    });
+
+    // Accessibility: prefers-reduced-motion respects
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReduced){ gsap.globalTimeline.timeScale(0); }
+  </script>
+</body>
+</html>
